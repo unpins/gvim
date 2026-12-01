@@ -63,14 +63,7 @@
           # The graphite2 (host python, .la), riscv libjpeg and X11 RAWCPP
           # fixes this flake used to carry are set-wide in nix-lib under the
           # engine.
-          static = pkgs.pkgsStatic.extend (selfP: superP: {
-            # pixman (via cairo) builds its test suite; `matrix-test` needs
-            # __float128 soft-float builtins compiler-rt has not got on i686.
-            # Only libpixman-1.a is linked.
-            pixman = superP.pixman.overrideAttrs (o: {
-              mesonFlags = (o.mesonFlags or [ ]) ++ [ "-Dtests=disabled" "-Ddemos=disabled" ];
-            });
-          });
+          static = pkgs.pkgsStatic;
 
           # at-spi2-core in atk_only mode: builds just the libatk stub without
           # at-spi-bus-launcher (which would need dbus + dconf at runtime).
