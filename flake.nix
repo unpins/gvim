@@ -342,6 +342,7 @@
                 hash = "sha256-OKPGODmtIN4xJXYWgpw+EiHVWxA7DG1XoarhoeOVj/8=";
               };
               patches = [ ./patches/libxpm-win32-header-case.patch ];
+              meta.license = [ "X11" ];
               dontConfigure = true;
               buildPhase = ''
                 make -C src -f Make_ming.mak CC=$CC AR=$AR -j$NIX_BUILD_CORES libXpm.a
@@ -455,7 +456,8 @@
               runHook postInstall
             '';
 
-            passthru = { pname = "gvim"; inherit (pkgs.vim) version; };
+            # libXpm is linked in by path (XPM=), not through buildInputs.
+            passthru = { pname = "gvim"; inherit (pkgs.vim) version; unpinComponents = [ xpm ]; };
           };
       };
 
