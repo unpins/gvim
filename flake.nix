@@ -159,6 +159,12 @@
           });
 
           vim = vimBase.overrideAttrs (old: {
+            # Vim's license (uganda.txt II.3) asks a modified Vim to say so in
+            # `:version` and the intro screen, and II.2 to say how to reach
+            # whoever changed it.
+            configureFlags = (old.configureFlags or [ ]) ++ [
+              "--with-modified-by=https://github.com/unpins/gvim"
+            ];
             patches = (old.patches or [ ]) ++ [
               ./patches/unpins-init.patch
               ./patches/makefile-unpin-objs.patch
@@ -388,6 +394,8 @@
 
               echo "==> add OBJ entries to Make_cyg_ming.mak"
               cat ${./patches/Make_cyg_ming_append} >> src/Make_cyg_ming.mak
+              # The modified-by note, as on the other targets.
+              echo 'DEFINES += -DMODIFIED_BY=\"https://github.com/unpins/gvim\"' >> src/Make_cyg_ming.mak
             '';
 
             # Knobs (delta vs unpins/vim is GUI=yes + target):
